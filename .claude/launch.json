@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cipherchat",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/jaydeep/Projects/Claude/e2ee-chat/server.js"],
+      "port": 3002,
+      "cwd": "/Users/jaydeep/Projects/Claude/e2ee-chat"
+    }
+  ]
+}

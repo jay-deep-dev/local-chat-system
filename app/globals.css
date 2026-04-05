@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
+/* Default theme CSS variables (Midnight Ocean — overridden by ThemeApplier on mount) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #00d4ff;
+  --color-secondary: #0066cc;
+  --color-background: #020b18;
+  --color-surface: #071829;
+  --color-text: #e2f4ff;
+  --color-accent: #00ffcc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  height: 100%;
+  font-family: var(--font-geist-sans, system-ui, sans-serif);
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated gradient for landing page */
+@keyframes bg-spin {
+  from { transform: scale(2.5) rotate(0deg); }
+  to   { transform: scale(2.5) rotate(360deg); }
+}
+
+.bg-spin {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-accent),
+    var(--color-primary)
+  );
+  animation: bg-spin 20s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Date input color fix for dark themes */
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Smooth transitions on theme change */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Prevent transition flicker on interactive elements */
+button, input, textarea, a {
+  transition: none;
 }
